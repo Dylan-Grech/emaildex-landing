@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailDex - Your inbox, but only the important stuff</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="headline">Your inbox, but only the important stuff.</h1>
+                <p class="subheadline">See the emails that matter in seconds. Skip the junk.</p>
+                
+                <!-- Visual Mockup -->
+                <div class="visual-mockup">
+                    <div class="inbox-transition">
+                        <div class="cluttered-inbox">
+                            <div class="email-item spam">📧 Spam email</div>
+                            <div class="email-item important">📧 Important meeting</div>
+                            <div class="email-item spam">📧 Newsletter</div>
+                            <div class="email-item important">📧 Project update</div>
+                            <div class="email-item spam">📧 Promotional offer</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="clean-digest">
+                            <div class="email-item important">📧 Important meeting</div>
+                            <div class="email-item important">📧 Project update</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section">
+                    <button class="cta-button" onclick="openEmailModal()">Get Early Access</button>
+                    <p class="cta-subtext">Be the first to try EmailDex when we launch</p>
+                </div>
+
+                <!-- Benefits List -->
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">⏱️</span>
+                        <span class="benefit-text">Save time</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">😌</span>
+                        <span class="benefit-text">Reduce stress</span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🎯</span>
+                        <span class="benefit-text">Focus on what matters</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Email Collection Modal -->
+    <div id="emailModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEmailModal()">&times;</span>
+            <h2>Get Early Access</h2>
+            <p>Be among the first to experience the future of email management.</p>
+            <form id="emailForm" action="https://formspree.io/f/xeozdzqp" method="POST" onsubmit="collectEmail(event)">
+                <input type="email" id="emailInput" name="email" placeholder="Enter your email address" required>
+                
+                <div class="optional-fields">
+                    <p class="optional-label">Optional - Help us tailor your experience:</p>
+                    
+                    <div class="field-group">
+                        <label for="emailService">What email service do you use?</label>
+                        <select id="emailService" name="emailService">
+                            <option value="">Select your email service</option>
+                            <option value="gmail">Gmail</option>
+                            <option value="outlook">Outlook</option>
+                            <option value="yahoo">Yahoo</option>
+                            <option value="apple">Apple Mail</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="field-group">
+                        <label for="emailVolume">How many emails do you receive daily?</label>
+                        <select id="emailVolume" name="emailVolume">
+                            <option value="">Select volume</option>
+                            <option value="0-10">0-10 emails</option>
+                            <option value="11-50">11-50 emails</option>
+                            <option value="51-100">51-100 emails</option>
+                            <option value="100+">100+ emails</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-button">Get Early Access</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

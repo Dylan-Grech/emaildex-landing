@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collected Emails - EmailDex</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .emails-container {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin: 20px 0;
+        }
+        
+        .email-item {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #800000;
+        }
+        
+        .email-header {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .email-details {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, #800000 0%, #4a4a4a 50%, #ffffff 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        .clear-btn {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="headline">Collected Emails</h1>
+                <p class="subheadline">View and manage your beta signups</p>
+                
+                <div class="emails-container">
+                    <div id="emailsList">
+                        <p>Loading emails...</p>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <button class="export-btn" onclick="exportEmails()">Export as CSV</button>
+                        <button class="clear-btn" onclick="clearEmails()">Clear All</button>
+                    </div>
+                </div>
+                
+                <a href="index.html" class="cta-button" style="text-decoration: none; display: inline-block;">Back to Landing Page</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadEmails() {
+            const emails = JSON.parse(localStorage.getItem('betaEmails') || '[]');
+            const emailsList = document.getElementById('emailsList');
+            
+            if (emails.length === 0) {
+                emailsList.innerHTML = '<p style="color: rgba(255,255,255,0.8);">No emails collected yet.</p>';
+                return;
+            }
+            
+            let html = `<h3 style="color: white; margin-bottom: 20px;">Total: ${emails.length} signups</h3>`;
+            
+            emails.forEach((email, index) => {
+                const date = new Date(email.timestamp).toLocaleString();
+                html += `
+                    <div class="email-item">
+                        <div class="email-header">${email.email}</div>
+                        <div class="email-details">
+                            Email Service: ${email.emailService || 'Not specified'}<br>
+                            Daily Volume: ${email.emailVolume || 'Not specified'}<br>
+                            Signed up: ${date}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            emailsList.innerHTML = html;
+        }
+        
+        function exportEmails() {
+            const emails = JSON.parse(localStorage.getItem('betaEmails') || '[]');
+            
+            if (emails.length === 0) {
+                alert('No emails to export');
+                return;
+            }
+            
+            // Create CSV content
+            let csv = 'Email,Email Service,Daily Volume,Timestamp\n';
+            emails.forEach(email => {
+                csv += `"${email.email}","${email.emailService || ''}","${email.emailVolume || ''}","${email.timestamp}"\n`;
+            });
+            
+            // Download CSV file
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'emaildex-signups.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+        
+        function clearEmails() {
+            if (confirm('Are you sure you want to clear all collected emails?')) {
+                localStorage.removeItem('betaEmails');
+                loadEmails();
+            }
+        }
+        
+        // Load emails when page loads
+        loadEmails();
+    </script>
+</body>
+</html>
