@@ -1,11 +1,11 @@
-# 🚀 Launch Your EmailDex Landing Page
+# 🚀 Launch Your Digital Cleanse Landing Page
 
 ## 📧 **Email Collection Setup**
 
 ### **Option 1: Formspree (Recommended - Free & Easy)**
 
 1. **Sign up at [formspree.io](https://formspree.io)**
-2. **Create a new form**
+2. **Create a new form called "Digital Cleanse Beta"**
 3. **Get your form ID** (looks like: `xrgjqkqw`)
 4. **Replace in `index.html`:**
    ```html

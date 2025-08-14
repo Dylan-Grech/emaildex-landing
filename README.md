@@ -1,6 +1,6 @@
-# EmailDex Landing Page
+# Digital Cleans Landing Page
 
-A modern, responsive landing page for EmailDex - an email management tool that helps users focus on important emails while filtering out the noise.
+A modern, responsive landing page for Digital Cleans - an email management tool that helps users focus on important emails while filtering out the noise.
 
 ## Features
 
@@ -103,4 +103,4 @@ This project is open source and available under the MIT License.
 
 ---
 
-Built with ❤️ for EmailDex
+Built with ❤️ for Digital Cleans
